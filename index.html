@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing Cards</title>
+  <style>
+    :root {
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+      --shadow-hover: 0 18px 45px rgba(2, 6, 23, 0.14);
+      --accent: #2563eb; /* blue */
+      --accent-2: #22c55e; /* green */
+      --radius: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      color: var(--text);
+      padding: 24px;
+    }
+
+    .pricing-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* Card */
+    .pricing-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card__title {
+      margin: 0;
+      font-size: clamp(18px, 2.6vw, 22px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .card__price {
+      margin: 0;
+      font-size: clamp(16px, 2.2vw, 18px);
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .features li {
+      border-bottom: 1px dashed rgba(15, 23, 42, 0.12);
+      padding-bottom: 10px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.35;
+    }
+
+    .features li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .card__actions {
+      margin-top: auto; /* push button to bottom */
+      padding-top: 6px;
+    }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 180ms ease, transform 180ms ease;
+    }
+
+    .btn:hover {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+    }
+
+    /* Responsive layout */
+    @media (min-width: 640px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .pricing-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="pricingGrid" class="pricing-grid" aria-label="Pricing plans"></div>
+
+  <script>
+    /**
+     * Creates a pricing card element.
+     * @param {{ title: string, price: string, features: string[] }} param0
+     * @returns {HTMLDivElement}
+     */
+    function createCard({ title, price, features }) {
+      const card = document.createElement("div");
+      card.className = "pricing-card";
+
+      const h2 = document.createElement("h2");
+      h2.className = "card__title";
+      h2.textContent = title;
+
+      const p = document.createElement("p");
+      p.className = "card__price";
+      p.textContent = price;
+
+      const ul = document.createElement("ul");
+      ul.className = "features";
+
+      (features || []).forEach((feature) => {
+        const li = document.createElement("li");
+        li.textContent = feature;
+        ul.appendChild(li);
+      });
+
+      const actions = document.createElement("div");
+      actions.className = "card__actions";
+
+      const button = document.createElement("button");
+      button.className = "btn";
+      button.type = "button";
+      button.textContent = "Start Trial";
+
+      // Example: you can customize the click behavior here
+      button.addEventListener("click", () => {
+        alert(`Selected plan: ${title}`);
+      });
+
+      actions.appendChild(button);
+
+      card.appendChild(h2);
+      card.appendChild(p);
+      card.appendChild(ul);
+      card.appendChild(actions);
+
+      return card;
+    }
+
+    const plans = [
+      {
+        title: "Basic Plan",
+        price: "$9.99 /month",
+        features: ["1 GB Storage", "Basic Support", "All Core Features"],
+      },
+      {
+        title: "Pro Plan",
+        price: "$19.99 /month",
+        features: ["10 GB Storage", "Priority Support", "Advanced Features"],
+      },
+      {
+        title: "Business Plan",
+        price: "$49.99 /month",
+        features: ["Unlimited Storage", "Dedicated Support", "Team Collaboration"],
+      },
+    ];
+
+    const pricingGrid = document.getElementById("pricingGrid");
+    plans.forEach((plan) => pricingGrid.appendChild(createCard(plan)));
+  </script>
+</body>
+</html>
